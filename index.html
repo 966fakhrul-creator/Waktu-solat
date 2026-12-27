@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waktu Solat Malaysia</title>
+<meta name="description" content="Waktu solat JAKIM, arah kiblat, doa harian, wirid selepas solat, Al-Mathurat dan ayat Manzil.">
+<meta name="theme-color" content="#16204d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="malam">
+
+<main>
+  <!-- WAKTU -->
+  <section id="tab-waktu" class="tab">
+    <header class="hero">
+      <div class="hero-top">
+        <button id="btnZone" class="place"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="zoneName">Pilih zon</span></button>
+        <button id="btnSet" class="round" aria-label="Tetapan"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+      </div>
+      <p id="nextLabel" class="next-label">&nbsp;</p>
+      <h1 id="nextTime">--:--</h1>
+      <p id="countdown" class="count">&nbsp;</p>
+      <p id="dates" class="dates">&nbsp;</p>
+      <svg id="scene" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="arc" d="M20 128 Q200 -70 380 128"/>
+        <circle id="orbGlow" r="24"/><circle id="orb" r="11"/>
+        <path class="far" d="M0 130V104Q60 84 130 100T270 94T400 102V130Z"/>
+        <g class="near">
+          <path d="M0 130V120H400V130Z"/>
+          <path d="M200 64C216 78 240 88 240 108H160C160 88 184 78 200 64Z"/><path d="M199 52h2v14h-2z"/>
+          <path d="M150 106H250V130H150Z"/>
+          <path d="M126 130V78L132 66L138 78V130ZM262 130V78L268 66L274 78V130Z"/>
+          <path d="M280 130c0-14 8-20 14-22 6 2 14 8 14 22ZM92 130c0-14 8-20 14-22 6 2 14 8 14 22Z"/>
+        </g>
+      </svg>
+    </header>
+    <div class="body">
+      <div id="notice" class="notice" hidden></div>
+      <button id="install" class="install" hidden><img src="icon-192.png" alt=""><span><b>Pasang app ini</b>Buka terus dari skrin telefon</span></button>
+      <ul id="times" class="times"></ul>
+      <p id="source" class="source"></p>
+      <div class="month">
+        <div class="month-head"><button id="mPrev" class="round line" aria-label="Bulan sebelum"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><h2 id="mTitle">Jadual bulanan</h2><button id="mNext" class="round line" aria-label="Bulan seterusnya"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+        <table><thead><tr><th>Hari</th><th>Subuh</th><th>Syuruk</th><th>Zohor</th><th>Asar</th><th>Mghrb</th><th>Isyak</th></tr></thead><tbody id="mBody"></tbody></table>
+        <p id="mMsg" class="source"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIBLAT -->
+  <section id="tab-kiblat" class="tab" hidden>
+    <div class="body top">
+      <h1 class="title">Arah kiblat</h1>
+      <p id="qText" class="lead">Benarkan lokasi untuk mendapatkan arah tepat dari tempat anda.</p>
+      <div id="compass" class="compass">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <path class="mark" d="M150 4l9 16h-18z"/>
+          <g id="dial"><circle class="ring" cx="150" cy="150" r="122"/><g id="ticks"></g>
+            <g id="qNeedle"><path class="ray" d="M150 150V58"/><rect class="kaaba" x="134" y="34" width="32" height="32" rx="3"/><path class="band" d="M134 44h32"/></g>
+          </g>
+          <circle class="hub" cx="150" cy="150" r="7"/>
+        </svg>
+      </div>
+      <p id="qStatus" class="q-status" aria-live="polite"></p>
+      <button id="qStart" class="btn">Mulakan kompas</button>
+      <a class="btn alt" href="https://qiblafinder.withgoogle.com/" target="_blank" rel="noopener">Buka Google Qibla Finder</a>
+      <ul class="tips">
+        <li>Letak telefon mendatar dan jauhkan daripada besi atau magnet.</li>
+        <li>Jika jarum tersasar, gerakkan telefon membentuk angka 8.</li>
+        <li>Google Qibla Finder menggunakan kamera, dan memerlukan internet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DOA -->
+  <section id="tab-doa" class="tab" hidden>
+    <div class="body top">
+      <h1 class="title">Doa</h1>
+      <div class="seg" id="segDoa"><button data-v="WIRID" aria-pressed="true">Selepas solat</button><button data-v="HARIAN" aria-pressed="false">Harian</button></div>
+      <input id="search" class="search" type="search" placeholder="Cari doa, contoh: makan" aria-label="Cari doa harian" hidden>
+      <div id="listDoa" class="list"></div>
+    </div>
+  </section>
+
+  <!-- MATHURAT -->
+  <section id="tab-mathurat" class="tab" hidden>
+    <div class="body top">
+      <h1 class="title">Al-Mathurat</h1>
+      <p class="lead">Himpunan zikir pagi dan petang susunan Imam Hasan al-Banna.</p>
+      <div class="seg" id="segWaktu"><button data-v="0">Pagi</button><button data-v="1">Petang</button></div>
+      <div class="seg" id="segPanjang"><button data-v="s" aria-pressed="true">Ringkas</button><button data-v="f" aria-pressed="false">Panjang</button></div>
+      <div id="listMathurat" class="list"></div>
+    </div>
+  </section>
+
+  <!-- MANZIL -->
+  <section id="tab-manzil" class="tab" hidden>
+    <div class="body top">
+      <h1 class="title">Ayat Manzil</h1>
+      <p class="lead">Himpunan ayat al-Quran yang diamalkan sebagai bacaan perlindungan diri.</p>
+      <div id="listManzil" class="list"></div>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-tab="waktu" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Waktu</button>
+  <button data-tab="kiblat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.500-2 5-5 2 2-5z"/></svg>Kiblat</button>
+  <button data-tab="doa"><svg viewBox="0 0 24 24"><path d="M12 20V9M12 9C12 5 9 4 9 4L5 12v4l3 4h4M12 9c0-4 3-5 3-5l4 8v4l-3 4h-4"/></svg>Doa</button>
+  <button data-tab="mathurat"><svg viewBox="0 0 24 24"><path d="M12 4v2M5.600 7.600 7 9M18.400 7.600 17 9M3 15h18M7 15a5 5 0 0 1 10 0M7 19h10"/></svg>Mathurat</button>
+  <button data-tab="manzil"><svg viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.700 6.500 4.500 4 5v13c2.500-.5 5.500-.3 8 1.500 2.500-1.800 5.500-2 8-1.500V5c-2.500-.5-5.500-.3-8 1.500ZM12 6.500v13"/></svg>Manzil</button>
+</nav>
+
+<dialog id="dlgZone">
+  <div class="dlg-head"><h2>Pilih zon anda</h2><button class="round line" data-close aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+  <button id="btnGps" class="btn">Guna lokasi saya</button>
+  <p id="gpsMsg" class="source" aria-live="polite"></p>
+  <label for="selState">Negeri</label>
+  <select id="selState"></select>
+  <div id="zoneList" class="zones"></div>
+</dialog>
+
+<dialog id="dlgSet">
+  <div class="dlg-head"><h2>Tetapan</h2><button class="round line" data-close aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+  <label for="fs">Saiz tulisan Arab</label>
+  <input id="fs" type="range" min="22" max="46" step="2">
+  <p id="fsDemo" class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <label class="check"><input id="ckRumi" type="checkbox"> Papar bacaan rumi</label>
+  <label class="check"><input id="ckMean" type="checkbox"> Papar maksud</label>
+  <label class="check"><input id="ckNote" type="checkbox"> Beritahu apabila masuk waktu</label>
+  <p class="source">Pemberitahuan hanya berfungsi semasa app ini terbuka.</p>
+  <h3>Sumber</h3>
+  <p class="source">Waktu solat: JAKIM e-Solat melalui waktusolat.app. Selangor 2027: takwim sembilan daerah Jabatan Mufti Negeri Selangor. Al-Quran: teks Tanzil, riwayat Hafs. Doa: Hisnul Muslim. App ini bukan app rasmi JAKIM.</p>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
