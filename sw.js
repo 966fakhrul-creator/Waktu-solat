@@ -1,4 +1,4 @@
-const CACHE = 'waktu-solat-v2';
+const CACHE = 'waktu-solat-v3';
 const FILES = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'selangor2027.json', 'manifest.json',
   'amiri-quran.woff2', 'amiri.woff2', 'figtree.woff2', 'figtree-ext.woff2', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png'];
 

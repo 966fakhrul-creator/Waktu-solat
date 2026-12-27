@@ -33,7 +33,7 @@ main{max-width:640px;margin:auto;padding-bottom:calc(84px + env(safe-area-inset-
 .hero h1 small{font-size:.27em;letter-spacing:0;font-weight:600;margin-left:.3em}
 .count{font-size:18px;margin-top:6px;font-variant-numeric:tabular-nums}
 .dates{font-size:15px;margin-top:10px}
-#scene{display:block;width:calc(100% + 32px);margin:6px -16px 0;height:130px;stroke:none}
+#scene{display:block;width:calc(100% + 32px);margin:6px -16px 0;height:auto;aspect-ratio:400/130;stroke:none}
 #scene .arc{stroke:#fff6;stroke-width:1.5;stroke-dasharray:2 7}
 #orb{fill:var(--orb)}#orbGlow{fill:var(--orb);opacity:.28}
 #scene .far{fill:var(--far)}#scene .near{fill:var(--near)}
